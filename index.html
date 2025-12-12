@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>KPI Appraisal Form</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ['Sarabun', 'sans-serif'],
+            },
+            colors: {
+              brand: {
+                50: '#f0f9ff',
+                100: '#e0f2fe',
+                200: '#bae6fd',
+                300: '#7dd3fc',
+                400: '#38bdf8',
+                500: '#0ea5e9',
+                600: '#0284c7',
+                700: '#0369a1',
+                800: '#075985',
+                900: '#0c4a6e',
+              }
+            }
+          }
+        }
+      }
+    </script>
+    <style>
+      /* Hide scrollbar for clean print */
+      @media print {
+        .no-print {
+          display: none !important;
+        }
+        body {
+          -webkit-print-color-adjust: exact;
+          print-color-adjust: exact;
+        }
+        .page-break {
+          page-break-inside: avoid;
+        }
+        .break-before-page {
+          break-before: page;
+          page-break-before: always;
+        }
+        /* Avoid forcing very tall containers to create extra blank pages */
+        .min-h-[297mm] { min-height: auto !important; }
+        .max-w-[210mm] { max-width: 100% !important; }
+        /* Prevent images and compact blocks from splitting across pages */
+        img, .no-break, .keep-together {
+          page-break-inside: avoid !important;
+          break-inside: avoid !important;
+        }
+        /* Ensure images scale down to fit on a single printed page width */
+        img { max-width: 100% !important; height: auto !important; display: inline-block; }
+      }
+      /* Compact PDF export styles: reduce line-height, font-size, and padding
+         to fit more content while keeping text readable. Applied only during
+         the html2canvas capture by toggling the `pdf-compact` class. */
+      .pdf-compact {
+        font-size: 0.94em !important;
+      }
+      /* Ensure sufficient line-height so Thai diacritics are not clipped and
+         center glyphs vertically within their line boxes. */
+      .pdf-compact * {
+        line-height: 1.15 !important;
+        vertical-align: middle !important;
+      }
+      /* Specific overrides for utility classes used in components */
+      .pdf-compact .leading-relaxed { line-height: 1.15 !important; }
+      .pdf-compact .text-xs, .pdf-compact .text-sm, .pdf-compact .text-base { line-height: 1.15 !important; }
+
+      /* Form controls: use inline-block and safe line-height/padding so text
+         is not clipped. Avoid `inline-flex` for inputs/textarea which may
+         cause text rendering issues in some browsers when scaled. */
+      .pdf-compact input,
+      .pdf-compact textarea,
+      .pdf-compact select {
+        display: inline-block !important;
+        vertical-align: middle !important;
+        line-height: 1.15 !important;
+        padding-top: 0.28rem !important;
+        padding-bottom: 0.28rem !important;
+        min-height: 34px !important;
+      }
+
+      /* Keep buttons (especially small square buttons) centered using flex */
+      .pdf-compact button,
+      .pdf-compact .w-8.h-8,
+      .pdf-compact .w-8,
+      .pdf-compact .h-8 {
+        display: inline-flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        line-height: 1 !important;
+      }
+
+      /* Ensure textarea keeps multiple lines but text isn't clipped */
+      .pdf-compact textarea {
+        padding-top: 0.38rem !important;
+        padding-bottom: 0.38rem !important;
+        min-height: 64px !important;
+        line-height: 1.25 !important;
+      }
+
+      /* Tighten paddings but keep enough space for diacritics */
+      .pdf-compact .p-6 { padding: 0.5rem !important; }
+      .pdf-compact .p-5 { padding: 0.4rem !important; }
+      .pdf-compact .p-3 { padding: 0.25rem !important; }
+      .pdf-compact .mb-6 { margin-bottom: 0.5rem !important; }
+      .pdf-compact .mt-6 { margin-top: 0.5rem !important; }
+      .pdf-compact .text-xl { font-size: 1.05rem !important; }
+      .pdf-compact .text-sm { font-size: 0.78rem !important; }
+      .pdf-compact .text-xs { font-size: 0.68rem !important; }
+
+      /* Ensure small circular buttons show their content centered */
+      .pdf-compact .w-8.h-8,
+      .pdf-compact .w-8,
+      .pdf-compact .h-8 {
+        display: inline-flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+      }
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "react-dom/": "https://esm.sh/react-dom@^19.2.3/",
+    "lucide-react": "https://esm.sh/lucide-react@^0.560.0",
+    "html2canvas": "https://esm.sh/html2canvas@^1.4.1",
+    "react/": "https://esm.sh/react@^19.2.3/",
+    "react": "https://esm.sh/react@^19.2.3",
+    "jspdf": "https://esm.sh/jspdf@^3.0.4"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+  <body class="bg-gray-50 text-slate-800 antialiased">
+    <div id="root"></div>
+  <script type="module" src="/index.tsx"></script>
+</body>
+</html>

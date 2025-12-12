@@ -1,0 +1,5 @@
+{
+  "name": "KPI Performance Appraisal",
+  "description": "A minimalist, blue-theme KPI assessment tool with weighted scoring, grade calculation, print capability, and PDF export.",
+  "requestFramePermissions": []
+}
